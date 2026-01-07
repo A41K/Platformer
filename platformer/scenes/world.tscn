@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://cudlplhtydxum"]
+
+[ext_resource type="PackedScene" uid="uid://pbmoqjvodepq" path="res://scenes/player.tscn" id="1_nnsk1"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_nnsk1"]
+size = Vector2(1000, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rwgxs"]
+size = Vector2(991, 99)
+
+[node name="World" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_nnsk1")]
+position = Vector2(568, 128)
+
+[node name="Platform" type="StaticBody2D" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform"]
+modulate = Color(1.2032687e-07, 0.16218442, 0.1622971, 1)
+position = Vector2(559, 557)
+mesh = SubResource("QuadMesh_nnsk1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+position = Vector2(559, 559)
+shape = SubResource("RectangleShape2D_rwgxs")
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(376, -121)
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Platform2"]
+modulate = Color(1.2032687e-07, 0.16218442, 0.1622971, 1)
+position = Vector2(999.5, 575)
+scale = Vector2(0.995, 1)
+mesh = SubResource("QuadMesh_nnsk1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+position = Vector2(999.5, 577)
+shape = SubResource("RectangleShape2D_rwgxs")
